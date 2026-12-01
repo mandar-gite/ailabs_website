@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.24.0] - 2026-12-01
+
+### Added
+- Blog post "AI contract review: what it should do before you trust it" at /blog/ai-contract-review/, approved by Mandar and Ajay, with Aditya's image in the body and as the share image (PR #136)
+
+### Fixed
+- Older posts are linked from their project pages, topic pages have their own H1s, and llms.txt is current (PR #135)
+
 ## [0.23.0] - 2026-11-26
 
 ### Added
