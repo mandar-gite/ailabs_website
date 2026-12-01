@@ -23,6 +23,8 @@ faq:
 ---
 *A supplier contract can run to nearly 200 clauses. Here's what an AI reviewer has to show before your team relies on it, from a system we built for a global energy and automation company.*
 
+![AI contract review: a supplier contract checked clause by clause against your rulebook, with an unsure clause passed to a person](/images/blog/ai-contract-review.jpg)
+
 AI contract review promises to read a contract faster than any person can. Speed is the easy part. The hard part is a reviewer who can tell, for every flag, why it's there and whether to trust it.
 
 This article walks through what AI contract review should do before your security, legal or procurement team leans on it. The example is Contract Risk Radar, a system we built to check supplier contracts against a company's own policy.
