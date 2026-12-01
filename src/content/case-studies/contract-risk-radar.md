@@ -46,6 +46,8 @@ The models run on a dedicated virtual machine with a GPU that the company contra
 
 **Want to know how it's built?** The technical detail is on the [Contract Risk Radar project page](/projects/contract-risk-radar/).
 
+**Choosing an AI contract review tool?** Read [what AI contract review should do before you trust it](/blog/ai-contract-review/).
+
 ## A takeaway for us all
 
 The most useful thing an AI reviewer can say is "I'm not sure". Tie every flag to the rule behind it, learn from the decisions your experts already made, and send the unclear cases back to them.
