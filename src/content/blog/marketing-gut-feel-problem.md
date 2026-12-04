@@ -18,6 +18,8 @@ Everyone who approved the ad knew which fund house made it. They'd seen the brie
 
 We used AI to examine Instagram posts from 11 Indian mutual fund houses across two analyses. We wanted to see what happens when the evidence in a creative review includes the routine posts and launch templates alongside the campaigns everyone remembers.
 
+![AI advertising: 3 product posts side by side with their logos covered, asking whether a rival could have posted yours](/images/blog/marketing-gut-feel-problem.jpg)
+
 ## A good eye deserves a wider view
 
 A creative review often starts with a handful of competitor posts, a reel with a lot of likes and a campaign someone remembers. An experienced team can spot a pattern in five posts. A year of work gives it a chance to see how often that pattern holds.
