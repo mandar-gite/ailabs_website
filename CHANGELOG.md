@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.26.0] - 2026-12-09
+
+### Added
+- Blog post "Control where your documents go: when a small model on your laptop is enough" at /blog/small-language-models/, the text Ajay approved with Mandar's headline, Aditya's share and body images, and FAQ schema (PR #146)
+
 ## [0.25.1] - 2026-12-04
 
 ### Fixed
