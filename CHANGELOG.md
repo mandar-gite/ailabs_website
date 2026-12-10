@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.27.0] - 2026-12-10
+
 ### Added
 - Homepage "How we work": a gold line draws from step 01 to step 03 as the section scrolls past, and each step's disc lights when the line reaches it. A row on desktop (discs now sit above the step text, so the line clears the headings), a column on phones. The text never hides; with reduced motion the line is drawn from the start, and without JavaScript the section looks as before. Tests in `tests/e2e/process-path.spec.ts`.
 
