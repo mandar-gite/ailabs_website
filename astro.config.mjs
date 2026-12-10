@@ -1,5 +1,5 @@
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
+import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import { pageLastmod } from './src/utils/sitemapLastmod.mjs';
 
@@ -18,7 +18,6 @@ export default defineConfig({
   },
   ...(basePath ? { base: basePath } : {}),
   integrations: [
-    tailwind(),
     sitemap({
       changefreq: 'weekly',
       priority: 0.7,
@@ -49,6 +48,11 @@ export default defineConfig({
       }
     })
   ],
+  vite: {
+    plugins: [tailwindcss()]
+  },
+  // Astro 7 defaults to 'jsx', which drops the space between inline elements on separate lines
+  compressHTML: true,
   devToolbar: {
     enabled: false
   },

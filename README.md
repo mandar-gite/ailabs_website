@@ -1,6 +1,6 @@
 # 72° AI LABS Website
 
-The marketing site for 72° AI LABS, live at [72ai.in](https://72ai.in). Static Astro 5 site with Tailwind v3, deployed to GitHub Pages behind Cloudflare.
+The marketing site for 72° AI LABS, live at [72ai.in](https://72ai.in). Static Astro 7 site with Tailwind v4, deployed to GitHub Pages behind Cloudflare.
 
 What the site is for, who it serves and what it may claim: [PRODUCT.md](PRODUCT.md). Visual system: [DESIGN.md](DESIGN.md). Release history: [CHANGELOG.md](CHANGELOG.md). More guides: [docs/](docs/README.md).
 

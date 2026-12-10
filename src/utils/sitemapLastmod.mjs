@@ -37,12 +37,23 @@ export function sourceFiles(pathname) {
   return own.length ? [...own, ...(DATA[p] ?? [])] : [];
 }
 
-// Newest commit date (ISO 8601) that touched any of the files, or undefined.
-// Needs full git history: a shallow clone gives every page the same date.
-export function lastCommitDate(files) {
+// Commits that edit page sources without changing what the page shows (refactors,
+// framework upgrades). Full hashes; they survive our merge-commit flow, not a squash or rebase.
+export const NO_CONTENT_COMMITS = new Set([
+  '72cb19916620fb18a657f5f6d7adf139338a5d51', // Astro 7 + Tailwind 4 upgrade: .slug -> .id, render(entry)
+]);
+
+// Newest commit date (ISO 8601) that touched any of the files, skipping
+// NO_CONTENT_COMMITS, or undefined. Needs full git history: a shallow clone
+// gives every page the same date.
+export function lastCommitDate(files, cwd = process.cwd(), skip = NO_CONTENT_COMMITS) {
   if (!files.length) return undefined;
-  const out = execFileSync('git', ['log', '-1', '--format=%cI', '--', ...files], { encoding: 'utf8' }).trim();
-  return out || undefined;
+  const out = execFileSync('git', ['log', '--format=%H %cI', '--', ...files], { cwd, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  for (const line of out.split('\n')) {
+    const [hash, date] = line.split(' ');
+    if (hash && !skip.has(hash)) return date;
+  }
+  return undefined;
 }
 
 // JSON with object keys sorted, so reordering keys doesn't count as a change.

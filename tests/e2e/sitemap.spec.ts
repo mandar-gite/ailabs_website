@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { test, expect } from './fixtures';
-import { sourceFiles } from '../../src/utils/sitemapLastmod.mjs';
+import { sourceFiles, NO_CONTENT_COMMITS } from '../../src/utils/sitemapLastmod.mjs';
 
 // Search Console had no sitemap and only knew 12 of ~22 pages, so the sitemap
 // must list only real, indexable pages: each one canonical to itself, no
@@ -59,7 +59,8 @@ test('every sitemap URL has a git-based lastmod', async ({ request }) => {
   ];
   for (const [path, files] of cases) {
     const entry = urls.find((u) => u.includes(`<loc>https://72ai.in${path}</loc>`))!;
-    const gitDate = execFileSync('git', ['log', '-1', '--format=%cI', '--', ...files], { encoding: 'utf8' }).trim();
+    const gitDate = execFileSync('git', ['log', '--format=%H %cI', '--', ...files], { encoding: 'utf8' })
+      .split('\n').map((l) => l.split(' ')).find(([h]) => h && !NO_CONTENT_COMMITS.has(h))![1];
     expect(Date.parse(entry.match(/<lastmod>([^<]*)<\/lastmod>/)![1]), path).toBe(Date.parse(gitDate));
   }
 });

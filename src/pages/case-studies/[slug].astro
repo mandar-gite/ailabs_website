@@ -5,20 +5,20 @@ import Footer from "../../components/Footer.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import projectsData from "../../data/projects.json";
 import type { Project } from "../../types";
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 
 export async function getStaticPaths() {
   const cases = await getCollection("case-studies", ({ data }) => data.draft !== true);
-  return cases.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+  return cases.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
 const { entry } = Astro.props as { entry: CollectionEntry<"case-studies"> };
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 const project = (projectsData as Project[]).find((p) => p.id === entry.data.project);
-if (!project) throw new Error(`case study ${entry.slug}: project "${entry.data.project}" is not in projects.json`);
+if (!project) throw new Error(`case study ${entry.id}: project "${entry.data.project}" is not in projects.json`);
 
-const pageURL = new URL(`/case-studies/${entry.slug}/`, Astro.site).href;
+const pageURL = new URL(`/case-studies/${entry.id}/`, Astro.site).href;
 const articleLD = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -39,7 +39,7 @@ const articleLD = {
   <Nav />
   <main id="main-content" class="case-page">
     <article class="max-w-[800px] mx-auto px-6 lg:px-8 py-8 lg:py-10">
-      <Breadcrumb items={[{ name: "Home", href: "/" }, { name: "Case studies", href: "/case-studies/" }, { name: project.name, href: `/case-studies/${entry.slug}/` }]} />
+      <Breadcrumb items={[{ name: "Home", href: "/" }, { name: "Case studies", href: "/case-studies/" }, { name: project.name, href: `/case-studies/${entry.id}/` }]} />
       <header class="case-header">
         <p class="case-category">{project.category}</p>
         <h1 class="case-title">{entry.data.title}</h1>
