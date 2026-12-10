@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { entryDates } from '../src/utils/sitemapLastmod.mjs';
+import { entryDates, lastCommitDate } from '../src/utils/sitemapLastmod.mjs';
 
 // Hand-worked history of data.json, 1 commit a month:
 //   Jan: a{x:1}, b{x:1}                      -> a Jan, b Jan
@@ -54,6 +54,24 @@ test('entryDates returns nothing for a file with no history', () => {
   const dir = fixtureRepo();
   try {
     assert.deepEqual(entryDates('missing.json', 'id', dir), {});
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+// lastCommitDate on the same fixture (data.json touched Jan to May): skipping
+// the May commit gives Apr; skipping every commit gives no date.
+test('lastCommitDate skips commits that change no content', () => {
+  const dir = fixtureRepo();
+  try {
+    const hashes = execFileSync('git', ['log', '--format=%H'], { cwd: dir, encoding: 'utf8' }).trim().split('\n');
+    assert.equal(hashes.length, 5);
+    const may = Date.parse('2026-05-01T00:00:00Z');
+    const apr = Date.parse('2026-04-01T00:00:00Z');
+    assert.equal(Date.parse(lastCommitDate(['data.json'], dir, new Set())), may, 'no skips: newest commit');
+    assert.equal(Date.parse(lastCommitDate(['data.json'], dir, new Set([hashes[0]]))), apr, 'May skipped');
+    assert.equal(lastCommitDate(['data.json'], dir, new Set(hashes)), undefined, 'all skipped');
+    assert.equal(lastCommitDate([], dir), undefined, 'no files');
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
