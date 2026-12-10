@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Homepage "How we work": a gold line draws from step 01 to step 03 as the section scrolls past, and each step's disc lights when the line reaches it. A row on desktop (discs now sit above the step text, so the line clears the headings), a column on phones. The text never hides; with reduced motion the line is drawn from the start, and without JavaScript the section looks as before. Tests in `tests/e2e/process-path.spec.ts`.
 
 ### Changed
+- Homepage hero: the floating badge drops "100%" and reads "Custom-built for your stack".
+- Cookie banner: generic wording ("We value your privacy"; cookies and similar technologies to understand how visitors use the site and which organisations visit), and the buttons read "Reject all" and "Accept all". The tools stay named on `/privacy/`, which now says "Accept all".
 - Upgraded Astro 5.18 to 7.5, `@astrojs/sitemap` to 3.7.7, `@astrojs/rss` to 4.0.20, and Tailwind 3 to 4 (through `@tailwindcss/vite`; `@astrojs/tailwind` and `tailwind.config.mjs` are gone). CI and deploy now run on Node 22, since Astro 7 needs 22.23.4 or later.
 - Content collections moved to `src/content.config.ts` with `glob()` loaders; pages use `entry.id` and `render(entry)`.
 - The case studies menu sorts by file name, and date-sorted lists break ties by file name. The new loader doesn't keep file order, so without this the order could change between builds.
