@@ -14,9 +14,9 @@ test('banner shows on first visit and no tracker loads before a choice', async (
   expect(trackerHits(blocked)).toEqual([]);
 });
 
-test('Accept loads all 3 trackers and is remembered', async ({ page, blocked }) => {
+test('Accept all loads all 3 trackers and is remembered', async ({ page, blocked }) => {
   await page.goto('/');
-  await page.locator('#consent-banner').getByRole('button', { name: 'Accept' }).click();
+  await page.locator('#consent-banner').getByRole('button', { name: 'Accept all', exact: true }).click();
   await expect(page.locator('#consent-banner')).toBeHidden();
   await expect.poll(() => trackerHits(blocked).length).toBe(3);
 
@@ -26,9 +26,9 @@ test('Accept loads all 3 trackers and is remembered', async ({ page, blocked }) 
   await expect.poll(() => trackerHits(blocked).length).toBe(3);
 });
 
-test('Decline loads nothing and is remembered', async ({ page, blocked }) => {
+test('Reject all loads nothing and is remembered', async ({ page, blocked }) => {
   await page.goto('/');
-  await page.locator('#consent-banner').getByRole('button', { name: 'Decline' }).click();
+  await page.locator('#consent-banner').getByRole('button', { name: 'Reject all', exact: true }).click();
   await expect(page.locator('#consent-banner')).toBeHidden();
   await page.reload();
   await expect(page.locator('#consent-banner')).toBeHidden();
@@ -38,7 +38,7 @@ test('Decline loads nothing and is remembered', async ({ page, blocked }) => {
 
 test('Cookie settings in the footer reopens the banner', async ({ page }) => {
   await page.goto('/');
-  await page.locator('#consent-banner').getByRole('button', { name: 'Decline' }).click();
+  await page.locator('#consent-banner').getByRole('button', { name: 'Reject all', exact: true }).click();
   await page.locator('footer').getByRole('button', { name: 'Cookie settings' }).click();
   await expect(page.locator('#consent-banner')).toBeVisible();
 });
