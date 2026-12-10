@@ -1,7 +1,9 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 const blog = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
     // Shorter <title> for search results when the H1 runs long
@@ -24,7 +26,7 @@ const blog = defineCollection({
 
 // The business story for a project; the technical detail stays on /projects/<project>/.
 const caseStudies = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/case-studies' }),
   schema: z.object({
     title: z.string(),
     seoTitle: z.string(),

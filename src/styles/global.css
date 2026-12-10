@@ -1,6 +1,53 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: Montserrat, Inter, system-ui, Segoe UI, Arial, sans-serif;
+}
+
+/* Our :root tokens below reuse these names with other values, and Tailwind 4 utilities
+   read them through var(). Inlining Tailwind's defaults keeps text-3xl, rounded-lg etc. at their v3 sizes. */
+@theme inline {
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --radius-sm: 0.25rem;
+  --radius-lg: 0.5rem;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  /* v4 dropped these 2 v3 Preflight defaults; kept so the site looks the same */
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
 /* Self-hosted so the font no longer blocks render (21 Oct Lighthouse: ~870 ms).
    Latin subset only; the one ₹ on the site falls back to the system font. */
@@ -72,6 +119,9 @@
   --text-5xl:  3.5rem;
 }
 
+/* Element defaults sit in the base layer so utility classes still override them, as in Tailwind 3.
+   Unlayered CSS beats every layer in Tailwind 4, so `body { line-height }` would beat `leading-relaxed`. */
+@layer base {
 html {
   font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
   font-size: 16px;
@@ -124,4 +174,5 @@ h5, .h5 {
 p {
   margin: 0 0 1rem 0;
   line-height: 1.6;
+}
 }

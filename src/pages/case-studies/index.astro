@@ -8,7 +8,7 @@ import type { Project } from "../../types";
 import { getCollection } from "astro:content";
 
 const cases = (await getCollection("case-studies", ({ data }) => data.draft !== true))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id));
 const projectOf = (id: string) => (projectsData as Project[]).find((p) => p.id === id);
 ---
 
@@ -20,7 +20,7 @@ const projectOf = (id: string) => (projectsData as Project[]).find((p) => p.id =
       <ul class="case-list">
         {cases.map((c) => (
           <li>
-            <a href={`/case-studies/${c.slug}/`} class="case-card">
+            <a href={`/case-studies/${c.id}/`} class="case-card">
               <span class="case-category">{projectOf(c.data.project)?.category}</span>
               <span class="case-title">{c.data.title}</span>
               <span class="case-desc">{c.data.description}</span>

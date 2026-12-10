@@ -27,7 +27,7 @@ const related = (projectsData as (Project & { hidden?: boolean })[]).filter(
 );
 const solution = solutionsData.find((s) => s.name === project.category);
 const post = project.relatedPost
-  ? (await getCollection('blog', ({ data }) => data.draft !== true)).find((p) => p.slug === project.relatedPost)
+  ? (await getCollection('blog', ({ data }) => data.draft !== true)).find((p) => p.id === project.relatedPost)
   : undefined;
 if (project.relatedPost && !post) throw new Error(`${project.id}: relatedPost "${project.relatedPost}" is not a published blog post`);
 // Drafts are filtered out so a live project page never links to an unbuilt case study.
@@ -58,7 +58,7 @@ const creativeWorkLD = {
         <div class='category-badge'>{project.category}</div>
         <h1 class='project-title'>{project.name}{descriptor && ' '}{descriptor && <span class='project-title-sub'>{descriptor}</span>}</h1>
         <p class='project-tagline'>{project.tagline}</p>
-        {caseStudy && <p class='project-case-link'>The client's story: <a href={`/case-studies/${caseStudy.slug}/`}>read the case study</a></p>}
+        {caseStudy && <p class='project-case-link'>The client's story: <a href={`/case-studies/${caseStudy.id}/`}>read the case study</a></p>}
         {project.disclaimer && <p class='project-disclaimer' role='note'>{project.disclaimer}</p>}
       </header>
       <section class='description-section'>
@@ -99,7 +99,7 @@ const creativeWorkLD = {
               </a>
             ))}
           </div>
-          {post && <p class='related-post'>From the blog: <a href={`/blog/${post.slug}/`}>{post.data.title}</a></p>}
+          {post && <p class='related-post'>From the blog: <a href={`/blog/${post.id}/`}>{post.data.title}</a></p>}
           {solution && <a href={`/solutions/#${solution.id}`} class='related-more'>More {project.category} work →</a>}
         </section>
       )}

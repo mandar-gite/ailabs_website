@@ -3,7 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import Nav from "../../components/Nav.astro";
 import Footer from "../../components/Footer.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 
 export async function getStaticPaths() {
@@ -12,7 +12,7 @@ export async function getStaticPaths() {
   });
 
   return blogPosts.map((post) => ({
-    params: { slug: post.slug },
+    params: { slug: post.id },
     props: { post },
   }));
 }
@@ -22,7 +22,7 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { Content } = await post.render();
+const { Content } = await render(post);
 
 // Format date helper
 function formatDate(date: Date): string {
@@ -37,7 +37,7 @@ const seoTitle = `${post.data.seoTitle ?? post.data.title} | 72° AI LABS`;
 const seoDescription = post.data.description;
 // Use post-specific OG image if available, otherwise use blog default
 const ogImage = post.data.image || "/og-blog.jpg";
-const canonicalURL = new URL(`/blog/${post.slug}/`, Astro.site).href;
+const canonicalURL = new URL(`/blog/${post.id}/`, Astro.site).href;
 const ogImageURL = new URL(ogImage, Astro.site).href;
 
 const articleMeta = {
@@ -101,7 +101,7 @@ const faqLD = post.data.faq?.length ? {
       <div class="max-w-[800px] mx-auto px-6 lg:px-8 py-8 lg:py-10">
 
         <!-- Post Header -->
-        <Breadcrumb items={[{ name: "Home", href: "/" }, { name: "Blog", href: "/blog/" }, { name: post.data.title, href: `/blog/${post.slug}/` }]} />
+        <Breadcrumb items={[{ name: "Home", href: "/" }, { name: "Blog", href: "/blog/" }, { name: post.data.title, href: `/blog/${post.id}/` }]} />
         <header class="post-header">
           <div class="post-meta">
             <span class="post-category">{post.data.category}</span>

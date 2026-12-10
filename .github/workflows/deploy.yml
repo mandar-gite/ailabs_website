@@ -20,7 +20,7 @@ jobs:
           fetch-depth: 0 # sitemap lastmod reads git history
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - run: npm ci
       - run: node --test tests/lead-worker.test.mjs tests/sitemap-lastmod.test.mjs
@@ -40,7 +40,7 @@ jobs:
         uses: withastro/action@v2
         with:
           path: . # The root location of your Astro project inside the repository.
-          node-version: 20 # The specific version of Node that should be used to build your site.
+          node-version: 22 # The specific version of Node that should be used to build your site.
           package-manager: npm # The Node package manager that should be used to install dependencies and build your site.
         env:
           PUBLIC_GA4_ID: ${{ vars.PUBLIC_GA4_ID }}
