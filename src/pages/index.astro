@@ -30,7 +30,7 @@ const recentWork = [
 const moreWork = projects.filter((p) => p.id !== "nextsurge" && !recentWork.some((w) => w.id === p.id));
 
 const latestPosts = (await getCollection("blog", ({ data }) => data.draft !== true))
-    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id))
     .slice(0, 3);
 
 const seoTitle = "72° AI LABS | Custom AI Built on Your Business Data";
@@ -256,7 +256,7 @@ const ogImage = "/og-home.jpg";
                 </div>
                 <div class="post-grid">
                     {latestPosts.map((post) => (
-                        <a href={`/blog/${post.slug}/`} class="post-card">
+                        <a href={`/blog/${post.id}/`} class="post-card">
                             <time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</time>
                             <h3>{post.data.title}</h3>
                             <p>{post.data.description}</p>

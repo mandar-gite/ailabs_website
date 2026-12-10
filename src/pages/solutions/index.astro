@@ -14,7 +14,7 @@ const projects = projectsData as Project[];
 const posts = await getCollection("blog", ({ data }) => data.draft !== true);
 const postFor = (s: Solution) => {
   if (!s.relatedPost) return undefined;
-  const post = posts.find((p) => p.slug === s.relatedPost);
+  const post = posts.find((p) => p.id === s.relatedPost);
   if (!post) throw new Error(`${s.id}: relatedPost "${s.relatedPost}" is not a published blog post`);
   return post;
 };
@@ -43,7 +43,7 @@ const seoDescription = "AI built on your own data in 5 groups: Document Intellig
               <div class="solution-header">
                 <h2 class="solution-title">{solution.name}</h2>
                 <p class="solution-description">{solution.description}</p>
-                {post && <p class="solution-post">From the blog: <a href={`/blog/${post.slug}/`}>{post.data.title}</a></p>}
+                {post && <p class="solution-post">From the blog: <a href={`/blog/${post.id}/`}>{post.data.title}</a></p>}
               </div>
 
               <div class="projects-grid">

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Upgraded Astro 5.18 to 7.5, `@astrojs/sitemap` to 3.7.7, `@astrojs/rss` to 4.0.20, and Tailwind 3 to 4 (through `@tailwindcss/vite`; `@astrojs/tailwind` and `tailwind.config.mjs` are gone). CI and deploy now run on Node 22, since Astro 7 needs 22.23.4 or later.
+- Content collections moved to `src/content.config.ts` with `glob()` loaders; pages use `entry.id` and `render(entry)`.
+- The case studies menu sorts by file name, and date-sorted lists break ties by file name. The new loader doesn't keep file order, so without this the order could change between builds.
+- `compressHTML: true` keeps Astro 6's whitespace handling. Astro 7's `'jsx'` default glued inline text together ("By Mandar Gite•1 December 2026").
+- `global.css`: element defaults (`html`, `body`, `h1`-`h5`, `p`) sit in `@layer base`, so utilities like `leading-relaxed` win again; `@theme inline` pins Tailwind's `text-*` and `rounded-sm`/`rounded-lg` sizes, which our same-named `:root` tokens had been overriding. The built pages match the Astro 5 build in text, links, schema and page height.
+
 ## [0.26.0] - 2026-12-09
 
 ### Added

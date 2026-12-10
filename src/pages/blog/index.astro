@@ -10,7 +10,7 @@ const allPosts = await getCollection("blog", ({ data }) => {
 });
 
 const sortedPosts = allPosts.sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id)
 );
 
 const seoTitle = "Blog: Practical AI, RAG and Small Models | 72° AI LABS";
@@ -44,7 +44,7 @@ function formatDate(date: Date): string {
       <div class="posts-grid">
         {sortedPosts.map((post) => (
           <article class="post-card">
-            <a href={`/blog/${post.slug}/`} class="post-link">
+            <a href={`/blog/${post.id}/`} class="post-link">
               <div class="post-meta">
                 <span class="post-category">{post.data.category}</span>
               </div>
