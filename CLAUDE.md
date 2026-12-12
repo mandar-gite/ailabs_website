@@ -35,7 +35,7 @@ Set up on 11 Nov 2026. Everything sits in 1 Google Drive folder on the 72ai shar
 
 ## Deploy Configuration (configured by /setup-deploy)
 
-Set up 26 Nov 2026. `/ship` and `/land-and-deploy` read this section.
+Set up 26 Nov 2026. `/gstack-ship` and `/land-and-deploy` read this section.
 
 - Platform: GitHub Pages, behind Cloudflare
 - Production URL: https://72ai.in
