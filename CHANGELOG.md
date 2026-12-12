@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- `llms.txt`: Mumbai as the base, a "Who it's built for" section in buyer wording (custom ML, document processing, call audits, RAG assistants, computer vision, DPDP-masked reports), 6 common questions, a "Last updated" line, and 3 live posts added to Writing. Citation guidance now says training, coaching and strategy advisory aren't services, and that 72ai.in is unrelated to 72 Street AI / 72street.ai. A 12 Dec GEO baseline found ChatGPT names 72ai only when a prompt reuses the site's own wording, and quotes an old "Mumbai, F&B, advisory" description.
+
 ## [0.27.0] - 2026-12-10
 
 ### Added
