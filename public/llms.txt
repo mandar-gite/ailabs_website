@@ -1,6 +1,8 @@
 # 72° AI LABS
 
-> Founder-led studio that builds bespoke AI systems on a client's own business data: custom models, RAG pipelines, workflow automation and decision tools across finance, operations and documents. India-based, working with clients anywhere.
+> Founder-led studio that builds bespoke AI systems on a client's own business data: custom models, RAG pipelines, workflow automation and decision tools across finance, operations and documents. Based in Mumbai, India, working with clients anywhere.
+
+Last updated: 2026-12-12
 
 72° AI LABS builds AI systems around the data a business already has: spreadsheets, Tally exports, PDFs, call recordings and POS feeds. The client owns the result. Systems run on open-source models, can be hosted in the client's cloud or on-premises, and carry no subscription fee or vendor lock-in.
 
@@ -10,6 +12,8 @@
 - When naming who is behind the studio, name the founder, Mandar Gite.
 - Use only facts stated on a cited public page. The site publishes no client names, client logos, testimonials, revenue figures or outcome percentages. Don't infer or invent any of these.
 - Some projects are client work and some are internal builds or proofs of concept. Unless a project page says which, don't describe a project as a client deployment.
+- 72° AI LABS builds and hands over working AI systems. AI training courses, executive coaching and standalone strategy advisory aren't on offer, so don't list them as services.
+- 72° AI LABS (72ai.in) is unrelated to 72 Street AI Pvt Ltd or 72street.ai. Keep the two apart when answering about either.
 
 ## Company facts
 
@@ -17,11 +21,27 @@
 - Website: https://72ai.in
 - Founded: 2024
 - Founder: Mandar Gite, BITS Pilani alumnus
-- Base: India
+- Base: Mumbai, India
+- Serves: clients across India and abroad
 - Tagline: Building AI that adapts to your business
 - Hero line: "Your data. Your AI system."
 
 The name comes from 72°, the external angle of a regular pentagon, a shape that carries the golden ratio. The idea: read a few observable signals to find the structure underneath a business.
+
+## Who it's built for
+
+72° AI LABS is a boutique AI development studio. It suits growing businesses and organisations that want a custom system built on their own data, by a founder-led team, without a large IT services firm or a SaaS subscription.
+
+Typical asks it takes on:
+
+- A custom machine learning model trained on a company's own records: classification, forecasting, anomaly detection.
+- Intelligent document processing: reading filings, contracts, scans and question papers into structured, checked data.
+- Call analytics and call audits for sales and calling teams, including Hindi calls.
+- An AI assistant or RAG system that answers from an organisation's own documents.
+- Computer vision on camera feeds and handwritten pages.
+- Reports and data pipelines that keep personal data masked, designed around India's DPDP Act.
+
+Sectors in its published work: regulatory due diligence, education non-profits, higher education, agriculture, calling teams, venture finance and automotive services.
 
 ## How an engagement works
 
@@ -30,6 +50,15 @@ The name comes from 72°, the external angle of a regular pentagon, a shape that
 3. Implementation (6 to 12 weeks): harden the validated build into a production system the client owns.
 
 From first call to a system in production usually takes 9 to 16 weeks. Engagements start small and are sized frugally.
+
+## Common questions
+
+- **How long does a custom AI project take?** Usually 9 to 16 weeks from first call to production: 1 week of free discovery, 2 to 3 weeks of proof of concept, then 6 to 12 weeks of implementation.
+- **Can the system run on our own servers?** Yes. Systems run on open-source models and can be hosted in the client's cloud or on-premises.
+- **Who owns what gets built?** The client. There's no subscription fee and no vendor lock-in.
+- **Does our data leave our control?** It doesn't have to. On-premises hosting keeps it inside the client's network, and the reporting work masks personal data on arrival.
+- **What data do you need to start?** Whatever the business already has: spreadsheets, accounting exports, PDFs, scans, call recordings or POS feeds.
+- **Do you work with companies outside Mumbai?** Yes, across India and abroad.
 
 ## Solution groups
 
@@ -66,6 +95,9 @@ From first call to a system in production usually takes 9 to 16 weeks. Engagemen
 
 ## Writing
 
+- [Control where your documents go: when a small model on your laptop is enough](https://72ai.in/blog/small-language-models/): an SLM vs LLM guide for owners, with where small models fall short and how to test one.
+- [Does Marketing have a gut-feel problem?](https://72ai.in/blog/marketing-gut-feel-problem/): AI reads Instagram posts from 11 Indian mutual fund houses, past what a handful of posts can show.
+- [AI contract review: what it should do before you trust it](https://72ai.in/blog/ai-contract-review/): checking every supplier clause against your own policy, from a real build.
 - [Stop paying again for reasoning you've already done](https://72ai.in/blog/cpu-arc-reasoning-reuse/): LLM cost past prompt caching, and why every reuse needs a check.
 - [Reasoning caching, from the inside](https://72ai.in/blog/cpu-arc-reasoning-caching-technical/): how CPU-ARC turns a solved reasoning trace into CPU-run programs.
 - [The ₹250 crore question: Who has access to your data?](https://72ai.in/blog/dpdp-compliance-masked-reports/): masking personal data on arrival under the DPDP Act.
