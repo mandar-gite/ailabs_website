@@ -11,6 +11,16 @@ test('Voice DNA page carries the queries it ranks for', async ({ page }) => {
   await expect(page.locator('main')).toContainText('SKILL.md');
 });
 
+// Search Console (12 Sep to 11 Dec 2026): "skills for claude to write like a human" and
+// "claude skill for natural writing" reached position 1 with 0 clicks, and the page
+// never said "natural writing" or "write like a human".
+test('Voice DNA page answers the long-tail Claude writing queries', async ({ page }) => {
+  await page.goto('/voice-dna/');
+  await expect(page.locator('h3', { hasText: 'write like a human' })).toHaveCount(1);
+  await expect(page.locator('h2', { hasText: 'Claude skill for natural writing' })).toHaveCount(1);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /sound human/);
+});
+
 // "ai 72" ranked 2.1 and "ai72" 3.0 for the brand; alternateName tells Google
 // these spellings are 72° AI LABS.
 test('Organization schema lists brand spellings people search for', async ({ request }) => {

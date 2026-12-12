@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.27.1] - 2026-12-12
+
+### Changed
+- `llms.txt`: Mumbai as the base, a "Who it's built for" section in buyer wording (custom ML, document processing, call audits, RAG assistants, computer vision, DPDP-masked reports), 6 common questions, a "Last updated" line, and 3 live posts added to Writing. Citation guidance now says training, coaching and strategy advisory aren't services, and that 72ai.in is unrelated to 72 Street AI / 72street.ai. A 12 Dec GEO baseline found ChatGPT names 72ai only when a prompt reuses the site's own wording, and quotes an old "Mumbai, F&B, advisory" description.
+- `/voice-dna/` answers the 2 long-tail queries it reached position 1 for with 0 clicks (Search Console, 12 Sep to 11 Dec): a "How do I make Claude write like a human?" answer under "What is Voice DNA?", the H2 "A Claude skill for natural writing: what's inside the Voice DNA system", and a meta description that says "Claude skill" and "sound human". Test in `tests/e2e/voice-dna-seo.spec.ts`.
+
 ## [0.27.0] - 2026-12-10
 
 ### Added
