@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "gsc-plus": {
+      "command": "uvx",
+      "args": ["mcp-search-console==0.6.0"],
+      "env": {
+        "GSC_CREDENTIALS_PATH": "/home/mandar/.config/gsc-credentials.json",
+        "GSC_SKIP_OAUTH": "true",
+        "GSC_DATA_STATE": "all"
+      }
+    }
+  }
+}
