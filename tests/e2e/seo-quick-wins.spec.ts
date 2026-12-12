@@ -29,7 +29,7 @@ const DESCRIPTIONS: Record<string, string> = {
   '/blog/blog1_martech_technical':
     'How to build production-ready multi-agent RAG systems: architecture, quality loops, graceful degradation, and lessons from real implementations.',
   '/voice-dna':
-    'The Voice DNA system is a free template that makes Claude write like you: writing rules, 50+ banned AI phrases and your own samples. Set up in 10 minutes.',
+    'The Voice DNA system is a free template and Claude skill that makes Claude write like you and sound human: writing rules, 50+ banned AI phrases, your samples.',
 };
 
 const LONG_DESCRIPTION_ALLOWED: string[] = [];

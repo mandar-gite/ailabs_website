@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- `/voice-dna/` answers the 2 long-tail queries it reached position 1 for with 0 clicks (Search Console, 12 Sep to 11 Dec): a "How do I make Claude write like a human?" answer under "What is Voice DNA?", the H2 "A Claude skill for natural writing: what's inside the Voice DNA system", and a meta description that says "Claude skill" and "sound human". Test in `tests/e2e/voice-dna-seo.spec.ts`.
+
 ## [0.27.0] - 2026-12-10
 
 ### Added
