@@ -16,6 +16,12 @@ test('home sections use the compact rhythm and lighter headers', async ({ page }
   await expect(h2).toHaveCSS('font-weight', '700');
   expect(parseFloat(await h2.evaluate((el) => getComputedStyle(el).fontSize))).toBeLessThanOrEqual(36);
 
+  // Icon beside the title, and 2-line card text in Recent work and Latest writing
+  await expect(page.locator('.cap-card .cap-head .cap-icon + h3')).toHaveCount(5);
+  for (const p of await page.locator('.work-card p, .post-card p').all()) {
+    await expect(p).toHaveCSS('-webkit-line-clamp', '2');
+  }
+
   const steps = await page.locator('.step-body > p:not(.step-get)').allTextContents();
   expect(steps).toHaveLength(3);
   for (const t of steps) expect(t.split(/\.\s/).length, t).toBeLessThanOrEqual(2);

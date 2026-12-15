@@ -201,7 +201,7 @@ A white, near-neutral field with softened navy ink and a single warm gold that c
 
 A centred 1200px column with 2rem side padding. Sections stack full-bleed, alternating Canvas White and Cool Mist, separated by hairlines rather than shadows. Vertical rhythm is 80px (5rem) for primary sections and contact, 72px (4.5rem) for the hero top and compact proof bands. Under 768px, sections drop to 56px (3.5rem).
 
-Section headers are left-aligned, capped at 40rem, with 40px below before content. Card and step copy stays at 1 to 2 sentences, so cards in a row read at the same height. Grids are 3-up for capability cards and process steps, collapsing to 2-up at 1024px and 1-up at 768px. The hero is a 55/45 two-column split (text, then graphic) with 64px gap; the contact section is 50/50. Both collapse to a single column at 768px with text first.
+Section headers are left-aligned, capped at 40rem, with 40px below before content. Card and step copy stays at 1 to 2 sentences, so cards in a row read at the same height. Grids are 3-up for capability cards and process steps (a short last row of capability cards sits centred), collapsing to 2-up at 1024px and 1-up at 768px. The hero is a 55/45 two-column split (text, then graphic) with 64px gap; the contact section is 50/50. Both collapse to a single column at 768px with text first.
 
 Card grids use 24px gaps; step grids use 32px by 40px.
 
@@ -248,7 +248,7 @@ Confident, outlined and inverting.
 - **Shadow Strategy:** Rest at rest, Lifted on hover with a 5px rise.
 - **Border:** Hairline, firming to Firm Hairline on hover.
 - **Signature edge:** a 3px Pentagon Gold bar across the top edge scales in from the left on hover (320ms, cubic-bezier(.2,.7,.2,1)).
-- **Icon tile:** 48px Cool Mist square with 14px corners holding a 22px stroke icon in Softened Ink; on hover it turns Gold Wash with Burnished Gold icon.
+- **Icon tile:** 40px Cool Mist square with 14px corners holding a 20px stroke icon in Softened Ink, set beside the card title; on hover it turns Gold Wash with Burnished Gold icon.
 - **Internal Padding:** 24px.
 - ProjectCard (`src/components/ProjectCard.astro`) still uses the legacy 8px radius, 2px border and solid gold badge. It's drift.
 
