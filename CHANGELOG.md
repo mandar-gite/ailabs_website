@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.28.0] - 2026-12-15
+
 ### Added
 - Floating WhatsApp bubble on every page (`src/components/WhatsAppFab.astro`, in `Layout.astro`), the same round green button as the Redwalnutzz site. It opens a chat with +91 98197 15970 in a new tab with "Hi Mandar, I found 72ai.in and want to talk about an AI project." typed in, and sends `whatsapp_click` once analytics is consented. The Home page "Book a call" button moves left to sit beside it. Test in `tests/e2e/whatsapp.spec.ts` (every route, click tracking, no overlap).
 
