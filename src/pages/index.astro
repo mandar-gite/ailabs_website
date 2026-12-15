@@ -182,7 +182,7 @@ const ogImage = "/og-home.jpg";
                         <div class="step-num">01</div>
                         <div class="step-body">
                             <h3>Discovery: we map the problem worth solving</h3>
-                            <p>We start with your business. Together we find where decisions stall, what data you already have, and the one outcome that would move the needle most. You leave with a clear, prioritised scope before anyone writes code.</p>
+                            <p>We find where decisions stall, what data you already have, and the one outcome worth building for. You leave with a prioritised scope before any code.</p>
                             <div class="step-meta">
                                 <span class="step-chip">{durationLabel(engagement[0])}</span>
                                 {engagement[0].free && <span class="step-chip step-chip-free">Free</span>}
@@ -196,7 +196,7 @@ const ogImage = "/og-home.jpg";
                         <div class="step-num">02</div>
                         <div class="step-body">
                             <h3>Proof of concept: we prove value on your real data</h3>
-                            <p>We build a working prototype on your actual data and put it in front of you fast. You see real output against a concrete success measure, so you can judge the value and the fit before committing to a full build.</p>
+                            <p>A working prototype on your real data, judged against a clear success measure before you commit to a full build.</p>
                             <div class="step-meta">
                                 <span class="step-chip">{durationLabel(engagement[1])}</span>
                                 {engagement[1].free && <span class="step-chip step-chip-free">Free</span>}
@@ -209,7 +209,7 @@ const ogImage = "/og-home.jpg";
                         <div class="step-num">03</div>
                         <div class="step-body">
                             <h3>Implementation: we harden it into a system you own</h3>
-                            <p>Once the PoC earns its place, we engineer it into a production system: integrated with your tools, documented, and handed over with full ownership. No lock-in, and a foundation that keeps getting smarter as your business grows.</p>
+                            <p>We engineer the proven prototype into a production system, wired into your tools, documented and handed over for you to own.</p>
                             <div class="step-meta">
                                 <span class="step-chip">{durationLabel(engagement[2])}</span>
                                 {engagement[2].free && <span class="step-chip step-chip-free">Free</span>}
@@ -397,7 +397,7 @@ const ogImage = "/og-home.jpg";
     /* Hero */
     .hero {
         position: relative;
-        padding: 6rem 0 5rem;
+        padding: 4.5rem 0 4rem;
         background: var(--bg);
         overflow: hidden;
     }
@@ -643,19 +643,19 @@ const ogImage = "/og-home.jpg";
 
     /* Capabilities */
     .capabilities {
-        padding: 6.5rem 0;
+        padding: 5rem 0;
         background: var(--bg);
     }
 
     .section-header {
         text-align: left;
         max-width: 40rem;
-        margin: 0 0 3.5rem;
+        margin: 0 0 2.5rem;
     }
 
     .section-header h2 {
-        font-size: clamp(2rem, 3.4vw, 2.75rem);
-        font-weight: 800;
+        font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+        font-weight: 700;
         color: var(--wp-ink);
         margin: 0 0 0.75rem;
         letter-spacing: -0.03em;
@@ -682,7 +682,7 @@ const ogImage = "/og-home.jpg";
         background: #fff;
         border: 1px solid var(--wp-line);
         border-radius: 20px;
-        padding: 2rem;
+        padding: 1.5rem;
         box-shadow: var(--shadow-sm);
         transition: box-shadow 0.22s, border-color 0.22s, transform 0.22s;
     }
@@ -753,7 +753,7 @@ const ogImage = "/og-home.jpg";
 
     /* Process */
     .process {
-        padding: 6.5rem 0;
+        padding: 5rem 0;
         background: var(--wp-canvas-2);
     }
 
@@ -920,7 +920,7 @@ const ogImage = "/og-home.jpg";
     /* CTA / Contact */
     .cta-section {
         position: relative;
-        padding: 6rem 0;
+        padding: 5rem 0;
         background: var(--wp-canvas-2);
         overflow: hidden;
     }
@@ -936,7 +936,7 @@ const ogImage = "/og-home.jpg";
     .cta-inner {
         position: relative;
         max-width: 720px;
-        margin: 0 auto 3rem;
+        margin: 0 auto 2.5rem;
     }
 
     /* Two ways in, side by side: send a brief or book a call */
@@ -960,8 +960,8 @@ const ogImage = "/og-home.jpg";
     .cta-text { text-align: left; }
 
     .cta-text h2 {
-        font-size: clamp(1.9rem, 3.2vw, 2.5rem);
-        font-weight: 800;
+        font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+        font-weight: 700;
         color: var(--wp-ink);
         margin: 0 0 1rem;
         letter-spacing: -0.03em;
@@ -1140,6 +1140,14 @@ const ogImage = "/og-home.jpg";
 
     @media (max-width: 768px) {
         .hero {
+            padding: 2rem 0 2.5rem;
+        }
+
+        .capabilities, .process, .cta-section {
+            padding: 3.5rem 0;
+        }
+
+        .recent-work, .latest-writing {
             padding: 3rem 0;
         }
 
@@ -1150,7 +1158,7 @@ const ogImage = "/og-home.jpg";
 
         .hero-grid {
             grid-template-columns: 1fr;
-            gap: 2.5rem;
+            gap: 1.75rem;
         }
 
         .hero-heading {
