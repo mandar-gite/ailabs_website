@@ -3,6 +3,7 @@
 import '../styles/global.css';
 import ExitIntentPopup from '../components/ExitIntentPopup.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
+import WhatsAppFab from '../components/WhatsAppFab.astro';
 
 export interface ArticleMeta {
     publishedTime: string;
@@ -255,6 +256,7 @@ const HAS_TRACKERS = Boolean(GA4_ID || CLARITY_ID || APOLLO_APP_ID);
 <body class="antialiased leading-relaxed bg-white text-[#1E293B]">
     <a href="#main-content" class="skip-to-main">Skip to main content</a>
     <slot />
+    <WhatsAppFab />
     {exitPopup && <ExitIntentPopup />}
     {HAS_TRACKERS && <ConsentBanner />}
     <script>
