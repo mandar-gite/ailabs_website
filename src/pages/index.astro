@@ -1018,7 +1018,8 @@ const ogImage = "/og-home.jpg";
     /* Floating book-a-call */
     .book-call-fab {
         position: fixed;
-        right: 1.25rem;
+        /* sits left of the 56px WhatsApp bubble (WhatsAppFab.astro) */
+        right: calc(1.25rem + 56px + 0.75rem);
         bottom: 1.25rem;
         z-index: 40;
         padding: 0.8rem 1.4rem;
