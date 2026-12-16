@@ -50,10 +50,10 @@ test('footer lists Voice DNA and the discovery brief prompt under Resources', as
   await expect(page.locator('footer a[href="/case-studies/"]')).toHaveCount(1);
 });
 
-test('projects page says what we are building, under a Projects label', async ({ page }) => {
+test('projects page opens straight on what we are building, with no label above it', async ({ page }) => {
   await page.goto('/projects/');
   await expect(page.locator('h1')).toHaveText("What we're building");
-  await expect(page.locator('.page-header-eyebrow')).toHaveText('Projects');
+  await expect(page.locator('.page-header-eyebrow')).toHaveCount(0);
 });
 
 test('Voice DNA form note no longer mentions Google Form', async ({ page }) => {

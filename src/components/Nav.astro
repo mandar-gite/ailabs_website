@@ -88,7 +88,7 @@ const menuCases = (await getCollection("case-studies", ({ data }) => data.draft 
         max-width: 1200px;
         margin: 0 auto;
         padding: 0 2rem;
-        height: 76px;
+        height: 64px;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -170,8 +170,8 @@ const menuCases = (await getCollection("case-studies", ({ data }) => data.draft 
     }
 
     .nav-mobile-menu {
-        /* 76px is the header height; the 9 project links can outgrow a short phone screen */
-        max-height: calc(100dvh - 76px);
+        /* 64px is the header height; the 9 project links can outgrow a short phone screen */
+        max-height: calc(100dvh - 64px);
         overflow-y: auto;
         border-top: 1px solid var(--border);
         background: var(--bg);

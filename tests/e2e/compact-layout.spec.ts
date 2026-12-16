@@ -30,3 +30,27 @@ test('home sections use the compact rhythm and lighter headers', async ({ page }
   expect(steps).toHaveLength(3);
   for (const t of steps) expect(t.split(/\.\s/).length, t).toBeLessThanOrEqual(2);
 });
+
+// Sitewide chrome: a 64px nav bar and a short footer, with the copyright and its 2 links
+// on 1 line on desktop
+test('nav and footer use the compact chrome', async ({ page }, testInfo) => {
+  await page.goto('/about/');
+  expect(Math.round((await page.locator('.nav-inner').boundingBox())!.height)).toBeLessThanOrEqual(64);
+  const footer = page.locator('.site-footer');
+  const pad = await footer.evaluate((el) => parseFloat(getComputedStyle(el).paddingTop));
+  expect(pad).toBeLessThanOrEqual(28);
+  if (testInfo.project.name === 'desktop') {
+    const tops = await footer.locator('.footer-bottom > :visible').evaluateAll((els) =>
+      els.map((e) => Math.round(e.getBoundingClientRect().top / 10)));
+    expect(new Set(tops).size).toBe(1);
+  }
+});
+
+test('projects page cards start inside the first screen and line up with the nav', async ({ page }) => {
+  await page.goto('/projects/');
+  const grid = (await page.locator('#projects-grid').boundingBox())!;
+  expect(grid.y).toBeLessThanOrEqual(400);
+  const h1 = (await page.locator('h1').boundingBox())!;
+  const logo = (await page.locator('.nav-logo').boundingBox())!;
+  if (page.viewportSize()!.width >= 1024) expect(Math.abs(h1.x - logo.x)).toBeLessThanOrEqual(2);
+});

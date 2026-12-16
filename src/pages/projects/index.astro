@@ -20,8 +20,8 @@ const seoDescription = "Practical AI built for real business systems. Local mode
   <Nav />
   <main id="main-content" class="projects-page">
     <p class="sr-only">TL;DR: Project write-ups across 5 solution groups: document intelligence, visual intelligence, call and voice analytics, AI assistants, and ML, data engineering and reporting. Each project page lists data types, ML methods, and the specific operational challenge it solves.</p>
-    <div class="max-w-[1400px] mx-auto px-6 lg:px-8 py-8 lg:py-10">
-      <PageHeader eyebrow="Projects" title="What we're building" intro="Systems built on real business data: finance, operations, documents and forecasting. Each page lists the data, methods and hard parts behind it." />
+    <div class="max-w-[1200px] mx-auto px-6 lg:px-8 pt-6 pb-8 lg:pb-10">
+      <PageHeader title="What we're building" intro="Systems built on real business data: finance, operations, documents and forecasting. Each page lists the data, methods and hard parts behind it." />
       {hasCaseStudies && <p class="case-studies-link">For the client's side of the story, read the <a href="/case-studies/">case studies</a>.</p>}
 
       <!-- Filters -->
@@ -62,12 +62,12 @@ const seoDescription = "Practical AI built for real business systems. Local mode
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 2rem;
+    margin-bottom: 1.25rem;
     flex-wrap: wrap;
     gap: 1rem;
   }
 
-  .case-studies-link { margin: -0.5rem 0 1.5rem; color: var(--wp-ink-2); }
+  .case-studies-link { margin: 0 0 0.75rem; color: var(--wp-ink-2); }
   .case-studies-link a { color: var(--wp-ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--wp-gold); }
 
   .view-toggle {

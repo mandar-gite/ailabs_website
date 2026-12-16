@@ -258,7 +258,9 @@ Confident, outlined and inverting.
 - **Container:** the form sits on a white card with 8px corners and a heavy shadow. This is the least on-system surface on the site and should adopt 14px controls, 20px card corners and the shadow vocabulary above.
 
 ### Navigation
-- Sticky 76px bar, 90% white with 20px backdrop blur and a bottom hairline.
+- Sticky 64px bar, 90% white with 20px backdrop blur and a bottom hairline.
+- Footer: 28px top and 20px bottom padding, a 38px logo, and the copyright with its Privacy policy and Cookie settings links on 1 centred line (wrapping on phones).
+- Index page headers (`PageHeader.astro`: projects, solutions, case studies, about): an 800-weight title at clamp(1.75rem, 3vw, 2.25rem) with balanced line breaks, 6px to a 1rem intro, 20px to the content, and no eyebrow label. Index pages share the 1200px column, so titles line up with the logo.
 - Brand lockup: mark plus "72° AI LABS" in 800 weight with an uppercase caption beneath.
 - Links: Slate Body, 600 weight, 0.98rem, 9px by 15px padding, 10px corners; hover fills Cool Mist and darkens to Softened Ink.
 - Mobile (under 768px): links collapse behind a menu button into a stacked panel. Its hover still uses the drift blue accent; it should match the desktop hover.
