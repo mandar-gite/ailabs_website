@@ -99,3 +99,22 @@ test('Solutions CTA asks for the problem', async ({ page }) => {
   await expect(cta.getByRole('link', { name: 'Tell us the problem' })).toHaveAttribute('href', '/#contact');
   await expect(page.locator('main')).not.toContainText('Discuss Your Needs');
 });
+
+// Every page ends with the same problem-first ask
+test('project, case study and blog pages end with the problem-first ask', async ({ page }) => {
+  for (const path of ['/projects/callmind/', '/case-studies/leapbuddy/', '/blog/ai-contract-review/']) {
+    await page.goto(path);
+    await expect(page.getByRole('link', { name: 'Tell us the problem' }), path).toHaveAttribute('href', '/#contact');
+    await expect(page.locator('main'), path).not.toContainText('Get in Touch');
+  }
+  await page.goto('/projects/callmind/');
+  await expect(page.locator('.cta-card h3')).toHaveText('Have a problem like this one?');
+});
+
+// About: no double padding between What We Do and the founder block (both white)
+test('About founder block sits close to the section above it', async ({ page }) => {
+  await page.goto('/about/');
+  const lastService = (await page.locator('.services-section .service-item').last().boundingBox())!;
+  const founder = (await page.locator('.founder-card').boundingBox())!;
+  expect(founder.y - (lastService.y + lastService.height)).toBeLessThanOrEqual(48);
+});
