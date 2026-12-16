@@ -70,3 +70,16 @@ test('project page opens on its title with a descending type scale', async ({ pa
   expect(tagline).toBe(body);
   expect((await page.locator('.project-title').boundingBox())!.y).toBeLessThanOrEqual(160);
 });
+
+// Case study pages: no breadcrumb, a 30px-or-smaller title and 16px body text
+test('case study page opens on its title at the compact sizes', async ({ page, request }) => {
+  await page.goto('/case-studies/leapbuddy/');
+  await expect(page.locator('.breadcrumb')).toHaveCount(0);
+  const px = (sel: string) => page.locator(sel).first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  const [title, h2, body] = await Promise.all(['.case-title', '.post-content h2', '.post-content p'].map(px));
+  expect(title).toBeLessThanOrEqual(30);
+  expect(title).toBeGreaterThan(h2);
+  expect(h2).toBeGreaterThan(body);
+  expect(body).toBe(16);
+  expect(await (await request.get('/case-studies/leapbuddy/')).text()).not.toContain('BreadcrumbList');
+});
