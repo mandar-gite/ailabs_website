@@ -55,10 +55,11 @@ test('projects page cards start inside the first screen and line up with the nav
   if (page.viewportSize()!.width >= 1024) expect(Math.abs(h1.x - logo.x)).toBeLessThanOrEqual(2);
 });
 
-// Project pages: no breadcrumb, and 1 descending type scale (title > section > subtitle > tagline)
+// Project pages: a small visible breadcrumb (Google wants schema to match visible content),
+// then 1 descending type scale (title > section > subtitle > tagline)
 test('project page opens on its title with a descending type scale', async ({ page }) => {
   await page.goto('/projects/callmind/');
-  await expect(page.locator('.breadcrumb')).toHaveCount(0);
+  await expect(page.locator('.breadcrumb')).toBeVisible();
   const px = (sel: string) => page.locator(sel).first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
   const [title, section, sub, tagline, body] = await Promise.all(
     ['.project-title', '.section-heading', '.project-title-sub', '.project-tagline', '.project-description'].map(px),
@@ -68,20 +69,20 @@ test('project page opens on its title with a descending type scale', async ({ pa
   expect(section).toBeGreaterThan(sub);
   expect(sub).toBeGreaterThan(tagline);
   expect(tagline).toBe(body);
-  expect((await page.locator('.project-title').boundingBox())!.y).toBeLessThanOrEqual(160);
+  expect((await page.locator('.project-title').boundingBox())!.y).toBeLessThanOrEqual(190);
 });
 
-// Case study pages: no breadcrumb, a 30px-or-smaller title and 16px body text
+// Case study pages: a small visible breadcrumb with its schema, a 30px-or-smaller title and 16px body text
 test('case study page opens on its title at the compact sizes', async ({ page, request }) => {
   await page.goto('/case-studies/leapbuddy/');
-  await expect(page.locator('.breadcrumb')).toHaveCount(0);
+  await expect(page.locator('.breadcrumb')).toBeVisible();
   const px = (sel: string) => page.locator(sel).first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
   const [title, h2, body] = await Promise.all(['.case-title', '.post-content h2', '.post-content p'].map(px));
   expect(title).toBeLessThanOrEqual(30);
   expect(title).toBeGreaterThan(h2);
   expect(h2).toBeGreaterThan(body);
   expect(body).toBe(16);
-  expect(await (await request.get('/case-studies/leapbuddy/')).text()).not.toContain('BreadcrumbList');
+  expect(await (await request.get('/case-studies/leapbuddy/')).text()).toContain('BreadcrumbList');
 });
 
 // The About title sits on a navy band, so it must be white to be readable

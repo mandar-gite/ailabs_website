@@ -1,4 +1,5 @@
 ---
+import Breadcrumb from "../../components/Breadcrumb.astro";
 import Layout from "../../layouts/Layout.astro";
 import Nav from "../../components/Nav.astro";
 import Footer from "../../components/Footer.astro";
@@ -38,6 +39,7 @@ const articleLD = {
   <Nav />
   <main id="main-content" class="case-page">
     <article class="max-w-[800px] mx-auto px-6 lg:px-8 pt-6 pb-10">
+      <Breadcrumb items={[{ name: "Home", href: "/" }, { name: "Case studies", href: "/case-studies/" }, { name: project.name, href: `/case-studies/${entry.id}/` }]} />
       <header class="case-header">
         <p class="case-category">{project.category}</p>
         <h1 class="case-title">{entry.data.title}</h1>
