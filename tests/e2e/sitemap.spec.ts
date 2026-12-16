@@ -72,6 +72,8 @@ test('project pages carry their own lastmod', async ({ request }) => {
   const dates = [...xml.matchAll(/<url><loc>https:\/\/72ai\.in\/projects\/[^<]+\/<\/loc><lastmod>([^<]*)<\/lastmod>/g)].map((m) => m[1]);
   expect(dates.length).toBeGreaterThan(5);
   expect(new Set(dates).size, 'every project page has the same lastmod').toBeGreaterThan(1);
+  // a restyle of the shared template must not re-date all project pages
+  expect(sourceFiles('/projects/callmind/')).not.toContain('src/pages/projects/[id].astro');
 });
 
 // Today every data file is older than its page, so the date checks above can't

@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - About "What We Do": the 5 tall cards with only an arrow and a name become a 2-column list of 72px rows, each with the group's icon, its name, the number of projects behind it (from `solutions.json`) and an arrow. The icons move from `src/pages/index.astro` to `src/data/solutionIcons.ts`, shared with the Home cards. The About page drops from 2,395px to 2,253px on desktop. Test in `tests/e2e/compact-layout.spec.ts`.
 
 ### Fixed
+- Project page sitemap dates no longer move when the shared template `src/pages/projects/[id].astro` changes. A restyle used to re-date all 17 project pages at once, and each one needed a `NO_CONTENT_COMMITS` entry. Each page now dates only from its own project entry, solution group, related post and case study. Test in `tests/e2e/sitemap.spec.ts`.
 - About page title "About 72° AI LABS" was navy on the navy hero band and couldn't be read. It's white now, and the cream strip between the nav and the band is gone. Test in `tests/e2e/compact-layout.spec.ts`.
 
 ## [0.28.0] - 2026-12-15

@@ -27,8 +27,10 @@ export function sourceFiles(pathname) {
     return [`src/content/blog/${slug}.md`, `src/content/blog/${slug}.mdx`].filter((f) => existsSync(f));
   }
   // Every data source a project page reads. pageLastmod() narrows each to the entry the page shows.
+  // The shared template is left out: a restyle of all 17 pages isn't a change to any 1 project.
+  // shortcut: a real content change in the template (a new section on every page) won't move lastmod; add it here for that commit
   if (section === 'projects' && slug) {
-    return ['src/pages/projects/[id].astro', 'src/data/projects.json', 'src/data/solutions.json', 'src/content/blog', 'src/content/case-studies'];
+    return ['src/data/projects.json', 'src/data/solutions.json', 'src/content/blog', 'src/content/case-studies'];
   }
   if (section === 'case-studies' && slug) {
     return [`src/content/case-studies/${slug}.md`].filter((f) => existsSync(f));
@@ -41,9 +43,6 @@ export function sourceFiles(pathname) {
 // framework upgrades). Full hashes; they survive our merge-commit flow, not a squash or rebase.
 export const NO_CONTENT_COMMITS = new Set([
   '72cb19916620fb18a657f5f6d7adf139338a5d51', // Astro 7 + Tailwind 4 upgrade: .slug -> .id, render(entry)
-  '01119faebf8f757c0ca8c73dff6ace665b0ada26', // project page restyle: breadcrumb removed, type scale
-  '1386c41ca96310139ca40d8927a153f317a84610', // project page breadcrumb back, smaller
-  '0ecd6c0c50176577e1612f599bdfe06ee3581fd1', // shared project CTA copy
 ]);
 
 // Newest commit date (ISO 8601) that touched any of the files, skipping
@@ -99,7 +98,7 @@ const newest = (dates) => dates.filter(Boolean).sort((a, b) => Date.parse(b) - D
 
 // lastmod for any sitemap path. A project page moves only when something it
 // shows changes: its own projects.json entry, its solution entry, its related
-// post, its case study or the template. Other pages date from sourceFiles().
+// post or its case study. Other pages date from sourceFiles().
 export function pageLastmod(pathname) {
   const [section, slug] = pathname.replace(/^\/|\/$/g, '').split('/');
   if (section === 'projects' && slug) {
@@ -114,7 +113,6 @@ export function pageLastmod(pathname) {
         entryDates('src/data/solutions.json', 'name')[project.category],
         project.relatedPost ? lastCommitDate(sourceFiles(`/blog/${project.relatedPost}/`)) : undefined,
         caseStudy ? lastCommitDate([caseStudy]) : undefined,
-        lastCommitDate(['src/pages/projects/[id].astro']),
       ]);
     }
   }
