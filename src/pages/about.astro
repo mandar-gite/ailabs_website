@@ -159,8 +159,11 @@ import solutions from "../data/solutions.json";
   .about-hero {
     background: linear-gradient(135deg, var(--brand-blue) 0%, #0a1535 100%);
     color: white;
-    margin-top: 1.5rem;
   }
+
+  /* PageHeader draws its title in ink; on the navy band it has to be white */
+  .about-hero :global(.page-header h1) { color: white; }
+  .about-hero :global(.page-header) { margin-bottom: 0.75rem; }
 
   .hero-intro {
     font-size: var(--text-lg);

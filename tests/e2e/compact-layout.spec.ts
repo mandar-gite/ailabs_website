@@ -83,3 +83,9 @@ test('case study page opens on its title at the compact sizes', async ({ page, r
   expect(body).toBe(16);
   expect(await (await request.get('/case-studies/leapbuddy/')).text()).not.toContain('BreadcrumbList');
 });
+
+// The About title sits on a navy band, so it must be white to be readable
+test('About page title is visible on its navy band', async ({ page }) => {
+  await page.goto('/about/');
+  await expect(page.locator('.about-hero h1')).toHaveCSS('color', 'rgb(255, 255, 255)');
+});

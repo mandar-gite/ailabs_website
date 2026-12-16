@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Project pages open on the title: the Home / Projects breadcrumb and its BreadcrumbList schema are gone, and the top padding drops from 80px (96px on desktop) to 24px. Type follows 1 descending scale: title 36px (28px on phones), section headings 22px, subtitle 18px, tagline and body 16px, lists 15px, category badge 12px. Before, the phone tagline (20px) was larger than the subtitle (18px). The CallMind page drops from 2,373px to about 1,770px on desktop. Tests in `tests/e2e/compact-layout.spec.ts` and `tests/e2e/project-seo.spec.ts`.
 - Case study pages get the same treatment: no breadcrumb or BreadcrumbList schema, and smaller type. Title from 44px to 30px (24px on phones), section headings from 28px to 22px, body from 18px to 16px, tables 14px, category label 12px, with tighter gaps. The LeapBuddy page drops from 2,841px to 2,086px on desktop. Blog posts keep their breadcrumbs. Test in `tests/e2e/compact-layout.spec.ts`.
 
+### Fixed
+- About page title "About 72° AI LABS" was navy on the navy hero band and couldn't be read. It's white now, and the cream strip between the nav and the band is gone. Test in `tests/e2e/compact-layout.spec.ts`.
+
 ## [0.28.0] - 2026-12-15
 
 ### Added
