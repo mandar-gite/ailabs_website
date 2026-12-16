@@ -54,3 +54,19 @@ test('projects page cards start inside the first screen and line up with the nav
   const logo = (await page.locator('.nav-logo').boundingBox())!;
   if (page.viewportSize()!.width >= 1024) expect(Math.abs(h1.x - logo.x)).toBeLessThanOrEqual(2);
 });
+
+// Project pages: no breadcrumb, and 1 descending type scale (title > section > subtitle > tagline)
+test('project page opens on its title with a descending type scale', async ({ page }) => {
+  await page.goto('/projects/callmind/');
+  await expect(page.locator('.breadcrumb')).toHaveCount(0);
+  const px = (sel: string) => page.locator(sel).first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  const [title, section, sub, tagline, body] = await Promise.all(
+    ['.project-title', '.section-heading', '.project-title-sub', '.project-tagline', '.project-description'].map(px),
+  );
+  expect(title).toBeLessThanOrEqual(36);
+  expect(title).toBeGreaterThan(section);
+  expect(section).toBeGreaterThan(sub);
+  expect(sub).toBeGreaterThan(tagline);
+  expect(tagline).toBe(body);
+  expect((await page.locator('.project-title').boundingBox())!.y).toBeLessThanOrEqual(160);
+});

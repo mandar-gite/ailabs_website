@@ -99,7 +99,7 @@ test('the browser loads the self-hosted font once, as the variable face', async 
 });
 
 test('breadcrumb links are underlined', async ({ page }) => {
-  await page.goto('/projects/callmind/');
+  await page.goto('/blog/ai-contract-review/');
   const decoration = await page
     .locator('.breadcrumb a')
     .first()
