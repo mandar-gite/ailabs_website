@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Compact Home layout, after a comparison with datachamps.ai: section headers drop from 800 weight at up to 44px to 700 weight at up to 36px, primary sections from 104px to 80px of vertical padding (56px on phones), capability cards from 32px to 24px of inner padding, and each "How we work" step to 1 to 2 sentences. Capability cards set the icon beside the title, and the last 2 sit centred under the first 3. Recent work and Latest writing cards show 2 lines of text. On phones the hero pipeline graphic drops its window bar, label and floating card, so the hero goes from 997px to 830px. Desktop Home is 4,569px tall, down from 5,110px, and the phone page 7,908px, down from 8,529px. `DESIGN.md` carries the new headline, rhythm and card values. Test in `tests/e2e/compact-layout.spec.ts`.
+- Tighter Home spacing, second pass: every section drops to 40px of vertical padding (32px on phones), section headers to up to 30px with balanced line breaks, the header-to-content gap from 40px to 20px, card padding from 24px to 18px and grid gaps to 14 to 16px. Recent work and Latest writing headers now share the section header style, so "Recent work" stays on 1 line on phones. The contact heading loses its forced line break. Desktop Home is 3,816px tall, down from 4,555px, and the phone page 7,123px, down from 7,894px. Other pages are unchanged: the new rules stay in the Home page's scoped styles.
 
 ## [0.28.0] - 2026-12-15
 

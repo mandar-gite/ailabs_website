@@ -24,7 +24,7 @@ typography:
     letterSpacing: "-0.04em"
   headline:
     fontFamily: "Plus Jakarta Sans, Inter, -apple-system, sans-serif"
-    fontSize: "clamp(1.75rem, 2.6vw, 2.25rem)"
+    fontSize: "clamp(1.5rem, 2.2vw, 1.875rem)"
     fontWeight: 700
     lineHeight: 1.15
     letterSpacing: "-0.03em"
@@ -68,8 +68,8 @@ spacing:
   sm: "16px"
   md: "24px"
   lg: "32px"
-  section-tight: "72px"
-  section: "80px"
+  section-tight: "40px"
+  section: "40px"
   container-max: "1200px"
 components:
   button-primary:
@@ -134,7 +134,7 @@ components:
 
 A regular pentagon's external angle is 72°, and that one visible angle carries the golden ratio inside it. The system works the same way: a single precise gold accent, set against a calm white field and softened navy ink, signals the structure underneath. Every screen should read as proportion first and decoration never. If an element can't explain its place in the composition, it goes.
 
-Density is compact and calm. Sections sit on an 80px vertical rhythm, content sits in a 1200px column, and the type does the heavy lifting: a heavy Plus Jakarta Sans hero line (800 weight, negative tracking) and lighter 700 section headers over muted, generous body copy. Gold appears as a thread (an eyebrow, a separator dot, a hover edge, an accent word) and never as a flood.
+Density is compact and calm. Sections sit on a tight 40px vertical rhythm, content sits in a 1200px column, and the type does the heavy lifting: a heavy Plus Jakarta Sans hero line (800 weight, negative tracking) and lighter 700 section headers over muted, generous body copy. Gold appears as a thread (an eyebrow, a separator dot, a hover edge, an accent word) and never as a flood.
 
 Components are tactile and confident. Surfaces carry a visible resting shadow, lift on hover, and should press back on click. The feel is a well-made physical object: you can tell what's touchable before you touch it.
 
@@ -185,7 +185,7 @@ A white, near-neutral field with softened navy ink and a single warm gold that c
 
 ### Hierarchy
 - **Display** (800, clamp(2.7rem, 5.2vw, 4.25rem), 1.03, -0.04em): hero headline only. Drops to 2.25rem under 768px.
-- **Headline** (700, clamp(1.75rem, 2.6vw, 2.25rem), about 1.15, -0.03em): section headers and the contact heading. 800 stays reserved for the hero display line, so section headers read lighter than the hero.
+- **Headline** (700, clamp(1.5rem, 2.2vw, 1.875rem), 1.15, -0.03em, balanced line breaks): section headers and the contact heading. 800 stays reserved for the hero display line, so section headers read lighter than the hero.
 - **Stat** (800, clamp(2.5rem, 4vw, 3.5rem), 1, -0.03em): proof numbers.
 - **Title** (700, 1.02rem, 1.35, -0.01em): card and step headings.
 - **Body Lead** (400, 1.125rem, 1.7): hero paragraph and section intros, max width about 520px (roughly 60ch).
@@ -199,9 +199,9 @@ A white, near-neutral field with softened navy ink and a single warm gold that c
 
 ## Layout
 
-A centred 1200px column with 2rem side padding. Sections stack full-bleed, alternating Canvas White and Cool Mist, separated by hairlines rather than shadows. Vertical rhythm is 80px (5rem) for primary sections and contact, 72px (4.5rem) for the hero top and compact proof bands. Under 768px, sections drop to 56px (3.5rem).
+A centred 1200px column with 2rem side padding. Sections stack full-bleed, alternating Canvas White and Cool Mist, separated by hairlines rather than shadows. Vertical rhythm is 40px (2.5rem) for every section, with the hero at 40px top and 32px bottom. Under 768px, sections drop to 32px (2rem) and the hero to 24px and 28px.
 
-Section headers are left-aligned, capped at 40rem, with 40px below before content. Card and step copy stays at 1 to 2 sentences, so cards in a row read at the same height. Grids are 3-up for capability cards and process steps (a short last row of capability cards sits centred), collapsing to 2-up at 1024px and 1-up at 768px. The hero is a 55/45 two-column split (text, then graphic) with 64px gap; the contact section is 50/50. Both collapse to a single column at 768px with text first.
+Section headers are left-aligned, capped at 40rem, with 6px between heading and intro and 20px below before content. Cards use 18px of inner padding and 14 to 16px gaps. Card and step copy stays at 1 to 2 sentences, so cards in a row read at the same height. Grids are 3-up for capability cards and process steps (a short last row of capability cards sits centred), collapsing to 2-up at 1024px and 1-up at 768px. The hero is a 55/45 two-column split (text, then graphic) with 64px gap; the contact section is 50/50. Both collapse to a single column at 768px with text first.
 
 Card grids use 24px gaps; step grids use 32px by 40px.
 
