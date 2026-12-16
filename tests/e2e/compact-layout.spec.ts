@@ -118,3 +118,15 @@ test('About founder block sits close to the section above it', async ({ page }) 
   const founder = (await page.locator('.founder-card').boundingBox())!;
   expect(founder.y - (lastService.y + lastService.height)).toBeLessThanOrEqual(48);
 });
+
+// About "What We Do": 1 compact row per group, with its icon and the project count from solutions.json
+test('About What We Do is a compact list with icons and project counts', async ({ page }) => {
+  await page.goto('/about/');
+  const rows = page.locator('.services-list .service-item');
+  await expect(rows).toHaveCount(5);
+  await expect(rows.locator('svg')).toHaveCount(5);
+  await expect(rows.filter({ hasText: 'Document Intelligence' }).locator('.service-count')).toHaveText('4 projects');
+  await expect(rows.filter({ hasText: 'Call & Voice Analytics' }).locator('.service-count')).toHaveText('1 project');
+  // the old cards were about 160px; a row stays under 100px even when a long name wraps on phones
+  for (const r of await rows.all()) expect((await r.boundingBox())!.height).toBeLessThan(100);
+});

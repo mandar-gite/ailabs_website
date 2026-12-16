@@ -10,6 +10,7 @@ const seoTitle = "About Us: Custom AI Studio | 72° AI LABS";
 const seoDescription = "Frugal AI on your own data: document intelligence, visual intelligence, call and voice analytics, AI assistants, and ML, data engineering and reporting.";
 const ogImage = "/og-about.jpg"; // Create this 1200x630 image for social sharing
 import solutions from "../data/solutions.json";
+import { SOLUTION_ICONS } from "../data/solutionIcons";
 ---
 
 <Layout title={seoTitle} description={seoDescription} ogImage={ogImage}>
@@ -116,14 +117,22 @@ import solutions from "../data/solutions.json";
     <section class="services-section">
       <div class="max-w-[1200px] mx-auto px-6 lg:px-8 py-8 lg:py-10">
         <h2 class="section-heading-center">What We Do</h2>
-        <div class="services-grid">
+        <ul class="services-list">
           {solutions.map((s) => (
-            <a href={`/solutions/#${s.id}`} class="service-item">
-              <div class="service-icon" aria-hidden="true">→</div>
-              <h3>{s.name}</h3>
-            </a>
+            <li>
+              <a href={`/solutions/#${s.id}`} class="service-item">
+                <span class="service-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" set:html={SOLUTION_ICONS[s.id]} />
+                </span>
+                <div class="service-text">
+                  <h3>{s.name}</h3>
+                  <span class="service-count">{s.projects.length} {s.projects.length === 1 ? "project" : "projects"}</span>
+                </div>
+                <span class="service-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
 
@@ -318,41 +327,68 @@ import solutions from "../data/solutions.json";
     background: white;
   }
 
-  .services-grid {
+  /* What We Do: 1 compact row per solution group, 2 columns from 720px */
+  .services-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 2rem;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 720px) {
+    .services-list { grid-template-columns: 1fr 1fr; }
   }
 
   .service-item {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.75rem 1rem;
     color: inherit;
     text-decoration: none;
     background: var(--brand-cream);
-    padding: 2rem;
-    border-radius: 8px;
-    border: 2px solid rgba(12, 26, 63, 0.08);
-    transition: all 0.3s ease;
+    border-radius: 10px;
+    border: 1px solid rgba(12, 26, 63, 0.08);
+    transition: border-color 0.15s, transform 0.15s;
   }
 
   .service-item:hover {
     border-color: var(--brand-gold);
-    transform: translateY(-4px);
+    transform: translateY(-2px);
   }
 
   .service-icon {
-    font-size: 2rem;
-    color: var(--brand-gold);
-    margin-bottom: 1rem;
-    font-weight: 700;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: white;
+    color: var(--brand-blue);
   }
 
+  .service-text { flex: 1; min-width: 0; }
+
   .service-item h3 {
-    font-size: 1.125rem;
+    font-size: 1rem;
     font-weight: 600;
     color: var(--brand-blue);
     margin: 0;
-    line-height: 1.5;
+    line-height: 1.3;
+  }
+
+  .service-count {
+    font-size: 0.8125rem;
+    color: var(--wp-ink-2);
+  }
+
+  .service-arrow {
+    flex: none;
+    color: var(--brand-gold);
+    font-weight: 700;
   }
 
   /* Mission Section */
@@ -409,10 +445,6 @@ import solutions from "../data/solutions.json";
     }
 
     .principles-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .services-grid {
       grid-template-columns: 1fr;
     }
 

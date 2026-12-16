@@ -30,7 +30,7 @@ test('homepage and About link every group to its /solutions/ section', async ({ 
   const home = await page.locator('.capabilities .cap-card').evaluateAll((els) => els.map((a) => a.getAttribute('href')));
   expect(home).toEqual(expected);
   await page.goto('/about/');
-  const about = await page.locator('.services-grid .service-item').evaluateAll((els) => els.map((a) => a.getAttribute('href')));
+  const about = await page.locator('.services-list .service-item').evaluateAll((els) => els.map((a) => a.getAttribute('href')));
   expect(about).toEqual(expected);
 });
 

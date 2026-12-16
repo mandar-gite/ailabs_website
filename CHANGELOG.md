@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Solutions page CTA: "Need a custom solution? ... [Discuss Your Needs]" becomes "Don't see your problem here? Tell us what's slow, costly or error-prone in your business. On a 30-minute call we'll tell you if AI can fix it, and what it would take. [Tell us the problem]". Test in `tests/e2e/compact-layout.spec.ts`.
 - The same problem-first ask closes project pages ("Have a problem like this one?" with the 30-minute call line and a "Tell us the problem" button), and the "Get in Touch" link at the end of case studies and blog posts becomes "Tell us the problem".
 - About page spacing: sections drop from 96px to 40px of padding (32px on phones), and the founder block loses its top padding because it shares the white band with What We Do. The gap between the two goes from 192px to 40px, and the page from 2,847px to 2,395px on desktop.
+- About "What We Do": the 5 tall cards with only an arrow and a name become a 2-column list of 72px rows, each with the group's icon, its name, the number of projects behind it (from `solutions.json`) and an arrow. The icons move from `src/pages/index.astro` to `src/data/solutionIcons.ts`, shared with the Home cards. The About page drops from 2,395px to 2,253px on desktop. Test in `tests/e2e/compact-layout.spec.ts`.
 
 ### Fixed
 - About page title "About 72° AI LABS" was navy on the navy hero band and couldn't be read. It's white now, and the cream strip between the nav and the band is gone. Test in `tests/e2e/compact-layout.spec.ts`.
