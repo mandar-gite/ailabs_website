@@ -42,6 +42,7 @@ export function sourceFiles(pathname) {
 export const NO_CONTENT_COMMITS = new Set([
   '72cb19916620fb18a657f5f6d7adf139338a5d51', // Astro 7 + Tailwind 4 upgrade: .slug -> .id, render(entry)
   '01119faebf8f757c0ca8c73dff6ace665b0ada26', // project page restyle: breadcrumb removed, type scale
+  '1386c41ca96310139ca40d8927a153f317a84610', // project page breadcrumb back, smaller
 ]);
 
 // Newest commit date (ISO 8601) that touched any of the files, skipping
