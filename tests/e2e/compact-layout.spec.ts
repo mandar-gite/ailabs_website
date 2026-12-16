@@ -40,9 +40,9 @@ test('nav and footer use the compact chrome', async ({ page }, testInfo) => {
   const pad = await footer.evaluate((el) => parseFloat(getComputedStyle(el).paddingTop));
   expect(pad).toBeLessThanOrEqual(28);
   if (testInfo.project.name === 'desktop') {
-    const tops = await footer.locator('.footer-bottom > :visible').evaluateAll((els) =>
-      els.map((e) => Math.round(e.getBoundingClientRect().top / 10)));
-    expect(new Set(tops).size).toBe(1);
+    const mids = await footer.locator('.footer-bottom > :visible').evaluateAll((els) =>
+      els.map((e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; }));
+    expect(Math.max(...mids) - Math.min(...mids)).toBeLessThan(10);
   }
 });
 
