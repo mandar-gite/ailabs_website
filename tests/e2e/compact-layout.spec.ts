@@ -90,3 +90,12 @@ test('About page title is visible on its navy band', async ({ page }) => {
   await page.goto('/about/');
   await expect(page.locator('.about-hero h1')).toHaveCSS('color', 'rgb(255, 255, 255)');
 });
+
+// Solutions ends with a problem-first ask, not a generic "Discuss Your Needs"
+test('Solutions CTA asks for the problem', async ({ page }) => {
+  await page.goto('/solutions/');
+  const cta = page.locator('.cta-box');
+  await expect(cta.locator('h3')).toHaveText("Don't see your problem here?");
+  await expect(cta.getByRole('link', { name: 'Tell us the problem' })).toHaveAttribute('href', '/#contact');
+  await expect(page.locator('main')).not.toContainText('Discuss Your Needs');
+});
